@@ -41,14 +41,14 @@ The obvious shortcoming of this system is that a player may value different stat
 This is the second **partial score** and measures how distant an item stat total (the sum of all stats values) is close to a multiple of 5. This is meant to mitigate wasted stats in future build-crafting. This has been chosen because the algorithm does not take into account combination of items that might result in no wasted stats, but evaluates items individually and takes the safest approach. The pseudo-code for this calculation is the following:
 
 ```
-armor_tier = Math.round(armor_stats_tot / 5) - 5;
-dist_from_m5 = Math.abs((armor_tier+5)*5 - armor_stats_tot);
-armor_value = armor_tier - dist_from_m5 + 1;
+armor_tier = Math.round(armor_stats_tot / 5);
+dist_from_m5 = Math.abs((armor_tier)*5 - armor_stats_tot);
+armor_value = armor_tier - dist_from_m5 - 9;
 ```
 
 This calculation results in the following graph for the evaluation function: ![](https://github.com/Dawwo20415/d2-armor-appraiser/blob/development/documentation_images/distance%20from%20multiple%20of%205.PNG)
 
-Where on the _y axis_ is `armor_value` and on the _x axis_ is `armor_stats_tot`. 
+Where on the _y axis_ is `armor_value` and on the _x axis_ is `armor_stats_tot`. The value 9 adjusts the curve to cross the 0 threshold around a total stat value of 55, as anything below it is basically worthless in terms of destiny armor. In future iterations of this algorithm I might make this value customizable by the user. 
 
 ### Stat Divergence
 
