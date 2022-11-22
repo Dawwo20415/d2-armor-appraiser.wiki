@@ -24,12 +24,12 @@ The absolute values of the weights matter very little as what the algorithm uses
 
 This weight array is used to calculate the first **partial score** which I called `weighted_total`, it multiplies every stat of the armor item by the proportional weight of the corresponding stat, where `weight_sum` is the sum of all weights absolute values to make the proportion, here is the pseudo-code of the process:
 
-`
+```
 weighted_total = 0;
 for (i = 0; i < 6; i++) {
   weighted_total += (armor_item_stats[i] * (1 + (weight[i] / weight_sum)); 
 }
-`
+```
 
 
 ### Stat Total
