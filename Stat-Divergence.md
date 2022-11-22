@@ -52,5 +52,26 @@ Where on the _y axis_ is `armor_value` and on the _x axis_ is `armor_stats_tot`.
 
 ### Stat Divergence
 
+This section is the meat of the algorithm, the whole idea is based around the notion that **a stat distribution is better the more heterogeneous it is** as in the best theoretical stat distribution for a masterworked piece of armor is something like [4,4,31,4,31,4] with 2 big spikes and all other stats at minimum, no stats wasted. So the algorithms cumulatively calculates the absolute value of the difference between each stat value and then maps the final result. Follows the pseudo-code for the calculation: 
+
+```
+stat_comulative_score = 0;
+for (i = 0; i < 6; i++) {
+  for (j = 0; j < 6; j++) {
+    if (i == j) {continue;}
+                
+    stat_comulative_score += Math.abs(armor_item_stats[i] - armor_item_stats[j]);
+  }
+}
+
+stat_comulative_score /= 464;
+```
+
+The mapping is done from the range (0,464) to the range (0,1) as 464 is the theoretical best score for a perfectly rolled piece of armor, and I didn't want the final score to get too inflated. 
+
+### Combining the partials
+
+The 3 partial scores are simply multiplied with one another, in the future I might make it a bit more complex (the main idea is giving different weight to different partials) but for now it works and is a pretty good indicator of how much is worth keeping a specific item in your inventory/vault.
+
 ## Tests for this algorithms
 Every iteration of the algorithm goes trough these tests to preserve integrity, if you find a peculiar situation in which the algorithm doesn't hold up the set goals, contact [me](https://github.com/Dawwo20415) and I will try to fix the problem.
