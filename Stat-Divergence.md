@@ -10,8 +10,31 @@ This algorithm assumes that every evaluated item is either masterworked or not, 
 
 ## Algorithm Steps
 ### Stat Weights
-The algorithm takes as input the item to be evaluated and an **array of 6 integers** that can take values from 1 to 7, those represents destiny 2's armor 6 main stats **in this order**: _Mobility_ (mob), _Resilience_ (res), _Recovery_ (rec), _Discipline_ (dis), _Intellect_ (int) and _Strength_ (str). `Example | Weights:[5,4,4,1,6,2]`. These weights determine how important and valuable a certain stat is compared to other, the higher the weight the higher value a certain stat will have in the end result. As in a stat with a weight of 6 in `mobility` will grant better score to armor items with high mobility. If the weights have all the same value then it is the same as not considering any stat as _preferred_ and 2 items with the same distribution but in different stats will result in the same score.  
+The algorithm takes as input the item to be evaluated and an **array of 6 integers** that can take values from 1 to 7, those represents destiny 2's armor 6 main stats (`Example | Weights:[5,4,4,1,6,2]`) **in this order**: 
+*_Mobility_ (mob)
+*_Resilience_ (res)
+*_Recovery_ (rec)
+*_Discipline_ (dis)
+*_Intellect_ (int)
+*_Strength_ (str)
 
+These weights determine how important and valuable a certain stat is compared to other, the higher the weight the higher value a certain stat will have in the end result. As in a stat with a weight of 6 in `mobility` will grant better score to armor items with high mobility. If the weights have all the same value then it is the same as not considering any stat as _preferred_ and 2 items with the same distribution but in different stats will result in the same score.
+
+The absolute values of the weights matter very little as what the algorithm uses is the proportion between the weights, because of that the values have been constrained between 1 and 7, to make sure that most possible **meaningful** possibilities could be expressed, without cluttering the user interface with meaningless values. with any weights more distanced that 1 value per stat, the final score and item scoreboard position doesn't change significantly. 
+
+This weight array is used to calculate the first **partial score** which I called `weighted_total`, it multiplies every stat of the armor item by the proportional weight of the corresponding stat, where `weight_sum` is the sum of all weights absolute values to make the proportion, here is the pseudo-code of the process:
+
+`
+weighted_total = 0;
+for (i = 0; i < 6; i++) {
+  weighted_total += (armor_item_stats[i] * (1 + (weight[i] / weight_sum)); 
+}
+`
+
+
+### Stat Total
+
+### Stat Divergence
 
 ## Tests for this algorithms
 Every iteration of the algorithm goes trough these tests to preserve integrity, if you find a peculiar situation in which the algorithm doesn't hold up the set goals, contact [me](https://github.com/Dawwo20415) and I will try to fix the problem.
