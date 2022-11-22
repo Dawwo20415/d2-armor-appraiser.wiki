@@ -46,7 +46,7 @@ dist_from_m5 = Math.abs((armor_tier+4)*5 - armor_stats_tot);
 armor_value = armor_tier - dist_from_m5 + 1;
 ```
 
-This calculation results in the following graph for the evaluation function:
+This calculation results in the following graph for the evaluation function: ![](https://github.com/Dawwo20415/d2-armor-appraiser/blob/development/documentation_images/distance%20from%20multiple%20of%205.PNG)
 
 Where on the _y axis_ is `armor_value` and on the _x axis_ is `armor_stats_tot`. 
 
