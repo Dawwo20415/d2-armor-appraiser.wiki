@@ -41,8 +41,8 @@ The obvious shortcoming of this system is that a player may value different stat
 This is the second **partial score** and measures how distant an item stat total (the sum of all stats values) is close to a multiple of 5. This is meant to mitigate wasted stats in future build-crafting. This has been chosen because the algorithm does not take into account combination of items that might result in no wasted stats, but evaluates items individually and takes the safest approach. The pseudo-code for this calculation is the following:
 
 ```
-armor_tier = Math.round(armor_stats_tot / 5) - 4;
-dist_from_m5 = Math.abs((armor_tier+4)*5 - armor_stats_tot);
+armor_tier = Math.round(armor_stats_tot / 5) - 5;
+dist_from_m5 = Math.abs((armor_tier+5)*5 - armor_stats_tot);
 armor_value = armor_tier - dist_from_m5 + 1;
 ```
 
