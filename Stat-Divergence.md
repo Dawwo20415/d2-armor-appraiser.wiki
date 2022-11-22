@@ -1,10 +1,12 @@
 # Stat Divergence
-_By [Dawwo](https://github.com/Dawwo20415)_
+_Version 1.0_ | _By [Dawwo](https://github.com/Dawwo20415)_
 
 This is a simple algorithm that evaluates individual armor items in isolation. And scores them based on 3 factors:
 * Weight of preferred stats;
 * Divergence of individual stats;
 * Closeness to a multiple of 5 for the total sum of all item stats;
+
+Please keep in mind that this algorithm does not take into account knowledge the community now has on how destiny actually rolls armor stats, I used this algorithm personally before I started working on this website and way before I knew how it actually worked, I'm working on a new algorithm that takes all of that into account but I wanted to get the site out before, because I feel like this algorithm is **good enough** for most destiny 2 causal players that are having vault problems.
 
 This algorithm assumes that every evaluated item is either masterworked or not, it does work on mixed lists but comparison between masterworked and not masterworked items becomes meaningless, on account of the difference in the value of stats. This is **not** a be all end all to determine if a scored item is worth keeping or not, like the site itself this is meant to be a tool to help players make decisions on their own.
 
