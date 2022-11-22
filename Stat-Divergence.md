@@ -10,7 +10,7 @@ This algorithm assumes that every evaluated item is either masterworked or not, 
 
 ## Algorithm Steps
 ### Stat Weights
-
+The algorithm takes as input the item to be evaluated and an **array of 6 integers** that can take values from 1 to 7, those represents destiny 2's armor 6 main stats **in this order**: _Mobility_ (mob), _Resilience_ (res), _Recovery_ (rec), _Discipline_ (dis), _Intellect_ (int) and _Strength_ (str). `Example | Weights:[5,4,4,1,6,2]`. These weights determine how important and valuable a certain stat is compared to other, the higher the weight the higher value a certain stat will have in the end result. As in a stat with a weight of 6 in `mobility` will grant better score to armor items with high mobility. If the weights have all the same value then it is the same as not considering any stat as _preferred_ and 2 items with the same distribution but in different stats will result in the same score.  
 
 
 ## Tests for this algorithms
