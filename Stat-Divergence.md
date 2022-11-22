@@ -32,9 +32,23 @@ for (i = 0; i < 6; i++) {
   weighted_total += (armor_item_stats[i] * (1 + (weight[i] / weight_sum)); 
 }
 ```
+A higher `weighted_total` means that the item has higher value in the desired stats, and thus is more valuable to the player. 
 
+The obvious shortcoming of this system is that a player may value different stats in different builds, and this is something that I might work on in a future version of this algorithm but in the current sandbox where Warlocks and Titans almost exclusively value Recovery and Resilience in a all or none fashion, Hunters always value either Mobility above all else or all 3 primary stats, intellect is rarely worth above a 50 total; the biggest variance is in Discipline and Strength. Stat distribution is pretty homogeneous across builds, except for some edge-cases, therefore I'm putting this particular shortcoming low in the priority list of things to change. The intended use for is site is to clean up after the build creation process anyway, so this shouldn't be a problem faced by most users. 
 
 ### Stat Total
+
+This is the second **partial score** and measures how distant an item stat total (the sum of all stats values) is close to a multiple of 5. This is meant to mitigate wasted stats in future build-crafting. This has been chosen because the algorithm does not take into account combination of items that might result in no wasted stats, but evaluates items individually and takes the safest approach. The pseudo-code for this calculation is the following:
+
+```
+armor_tier = Math.round(armor_stats_tot / 5) - 4;
+dist_from_m5 = Math.abs((armor_tier+4)*5 - armor_stats_tot);
+armor_value = armor_tier - dist_from_m5 + 1;
+```
+
+This calculation results in the following graph for the evaluation function:
+
+Where on the _y axis_ is `armor_value` and on the _x axis_ is `armor_stats_tot`. 
 
 ### Stat Divergence
 
